@@ -64,7 +64,7 @@ be worse than one that is honest about proving mechanics only.
    same key.
 6. **Credentials are encrypted with `cryptography.fernet`, decrypted only
    inside `integrations.services._execute_provider_call`.** Rejected:
-   hand-rolled AES-GCM (reinventing a solved problem the CLAUDE.md rules
+   hand-rolled AES-GCM (reinventing a solved problem the project guidelines
    explicitly warn against); storing credentials in `ToolBinding.configuration`
    (mixes secrets into a JSON field several other layers already read/log);
    decrypting once at connection-load time and passing plaintext around
@@ -91,12 +91,12 @@ be worse than one that is honest about proving mechanics only.
   arbitrary-execution shape ADR 0004 already rejected for HTTP, just at the
   provider layer instead of the network layer.
 - **Storing plaintext credentials and relying on network/DB access control**
-  — rejected; CLAUDE.md requires encrypted-at-rest secrets, and access
+  — rejected; the project guidelines require encrypted-at-rest secrets, and access
   control alone doesn't survive a database backup leak or an internal
   overprivileged query.
 - **A lightweight in-repo "policy stub" for refunds** (e.g. a hardcoded
   amount ceiling) to make the refund tool feel safer today — rejected; it
-  would be a fake approval system exactly like CLAUDE.md prohibits, and it
+  would be a fake approval system exactly like the project guidelines prohibit, and it
   would need to be torn out (not extended) once Phase 8's real policy engine
   exists.
 - **Multiple `IntegrationConnection` rows per provider with model-selectable

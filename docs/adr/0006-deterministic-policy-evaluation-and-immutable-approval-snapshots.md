@@ -18,8 +18,8 @@ that defeats the point of requiring one.
 1. **The policy gate is inside `tools.execution.execute_tool`, not a
    parallel entry point.** No `execute_policy_tool()`,
    `execute_approved_tool_directly()`, or similar. The gate runs between
-   Phase 6's existing idempotency claim and the handler call — CLAUDE.md
-   already lists "policy" among what the executor validates, alongside
+   Phase 6's existing idempotency claim and the handler call — the project guidelines
+   already list "policy" among what the executor validates, alongside
    permissions, schemas, timeout, and idempotency; Phase 8 fills in that
    one item rather than inventing a second boundary next to it.
 2. **Risk and policy are computed only from server-owned inputs.** The

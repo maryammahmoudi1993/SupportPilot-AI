@@ -44,7 +44,7 @@ risk assessment + policy evaluation    (Phase 8 — runs once per ToolExecution)
 There is no second execution path. `execute_tool` is still the only
 function that ever invokes a tool handler — the gate runs *inside* it,
 between Phase 6's idempotency claim and the handler call, exactly where
-CLAUDE.md's tool-execution rules describe: "The executor validates
+the project's tool-execution rules describe: "The executor validates
 permissions, schemas, **policy**, timeout, idempotency, error mapping,
 persistence, and output."
 
